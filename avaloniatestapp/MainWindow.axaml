@@ -1,0 +1,1193 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:avaloniatestapp"
+        mc:Ignorable="d"
+        d:DesignWidth="1360" d:DesignHeight="860"
+        Width="1340" Height="850"
+        MinWidth="1020" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        x:Class="avaloniatestapp.MainWindow"
+        x:DataType="local:MainViewModel"
+        Title="AETHER // System &amp; Operations Hub"
+        Background="#EE141418"
+        TransparencyLevelHint="AcrylicBlur,Mica,Blur,Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="-1">
+
+    <!-- Outer Window Frame with subtle border -->
+    <Border Background="#F218181B"
+            BorderBrush="#32323C"
+            BorderThickness="1"
+            CornerRadius="10"
+            ClipToBounds="True">
+
+        <Grid RowDefinitions="46,*,34">
+
+            <!-- ================================================================ -->
+            <!-- 1. CUSTOM SLEEK TRANSLUCENT TITLE BAR                            -->
+            <!-- ================================================================ -->
+            <Border Grid.Row="0"
+                    Background="#CC131317"
+                    BorderBrush="#27272F"
+                    BorderThickness="0,0,0,1"
+                    PointerPressed="OnTitleBarPointerPressed">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="14,0,10,0">
+
+                    <!-- Brand Identity & Pulse Indicator -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="26" Height="26"
+                                CornerRadius="7"
+                                Background="{StaticResource CyanVioletGradientBrush}"
+                                BoxShadow="0 0 12 0 #5506B6D4">
+                            <PathIcon Width="14" Height="14"
+                                      Foreground="#FFFFFF"
+                                      Data="M12 2L2 7l10 5 10-5-10-5zm0 7.5l-6-3 6-3 6 3-6 3zm0 2.5l-10-5v6l10 5 10-5v-6l-10 5z" />
+                        </Border>
+                        <TextBlock Text="AETHER OPS"
+                                   FontWeight="Bold"
+                                   FontSize="12.5"
+                                   LetterSpacing="1.2"
+                                   Foreground="#F4F4F5"
+                                   VerticalAlignment="Center" />
+                        <Border Background="#1F06B6D4"
+                                BorderBrush="#4506B6D4"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="7,2"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="CORE v4.2"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="#22D3EE" />
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Center Status Pill -->
+                    <Border Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Background="#1C1C22"
+                            BorderBrush="#2D2D36"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="12,4">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse Width="7" Height="7" Fill="#06B6D4" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding StreamStatusText}"
+                                       FontSize="10.5"
+                                       FontWeight="Bold"
+                                       Foreground="#22D3EE"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="·" Foreground="#52525B" VerticalAlignment="Center" />
+                            <TextBlock Text="CLUSTER: US-EAST-MESH-01"
+                                       FontSize="10.5"
+                                       Foreground="#A1A1AA"
+                                       VerticalAlignment="Center" />
+                            <TextBlock Text="·" Foreground="#52525B" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding SystemClockText}"
+                                       FontSize="10.5"
+                                       FontFamily="Consolas, Monospace"
+                                       Foreground="#D4D4D8"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Quick Telemetry Action Buttons in TitleBar -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Button Classes="action-btn"
+                                Padding="9,4"
+                                FontSize="11"
+                                Command="{Binding SimulateSpikeCommand}"
+                                ToolTip.Tip="Inject synthetic load spike across nodes">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <PathIcon Width="11" Height="11" Foreground="#FBBF24" Data="M7 2v11h3v9l7-12h-4l4-8z" />
+                                <TextBlock Text="Spike Test" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="accent-btn"
+                                Padding="9,4"
+                                FontSize="11"
+                                Command="{Binding OptimizeClusterCommand}"
+                                ToolTip.Tip="Rebalance threads and heal degraded workers">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <PathIcon Width="11" Height="11" Foreground="#FFFFFF" Data="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" />
+                                <TextBlock Text="Auto-Heal" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Window Caption Buttons -->
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <Button Classes="action-btn"
+                                Width="30" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Click="OnMinimizeClick"
+                                ToolTip.Tip="Minimize">
+                            <PathIcon Width="10" Height="10" Foreground="#A1A1AA" Data="M4 11h16v2H4z" />
+                        </Button>
+                        <Button Classes="action-btn"
+                                Width="30" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Click="OnMaximizeRestoreClick"
+                                ToolTip.Tip="Maximize / Restore">
+                            <PathIcon Width="10" Height="10" Foreground="#A1A1AA" Data="M4 4h16v16H4V4zm2 2v12h12V6H6z" />
+                        </Button>
+                        <Button Classes="action-btn"
+                                Width="30" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Click="OnCloseClick"
+                                ToolTip.Tip="Close Hub">
+                            <PathIcon Width="10" Height="10" Foreground="#F87171" Data="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ================================================================ -->
+            <!-- 2. MAIN WORKSPACE: SPLITVIEW SIDEBAR + DASHBOARD CONTENT AREA    -->
+            <!-- ================================================================ -->
+            <SplitView Grid.Row="1"
+                       IsPaneOpen="{Binding IsSidebarExpanded}"
+                       DisplayMode="CompactInline"
+                       OpenPaneLength="242"
+                       CompactPaneLength="70"
+                       PaneBackground="#151519">
+
+                <!-- LEFT SIDEBAR NAVIGATION -->
+                <SplitView.Pane>
+                    <Border BorderBrush="#27272F" BorderThickness="0,0,1,0" Padding="12,14">
+                        <Grid RowDefinitions="Auto,*,Auto">
+
+                            <!-- Sidebar Header + Collapse Toggle -->
+                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="4,0,4,16">
+                                <StackPanel Grid.Column="0"
+                                            IsVisible="{Binding IsSidebarExpanded}"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="NAVIGATION"
+                                               FontSize="10"
+                                               FontWeight="Bold"
+                                               LetterSpacing="1.4"
+                                               Foreground="#71717A" />
+                                    <TextBlock Text="Operations Control"
+                                               FontSize="12"
+                                               Foreground="#A1A1AA"
+                                               Margin="0,2,0,0" />
+                                </StackPanel>
+
+                                <Button Grid.Column="1"
+                                        Classes="action-btn"
+                                        Width="34" Height="32" Padding="0"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        Command="{Binding ToggleSidebarCommand}"
+                                        ToolTip.Tip="Toggle Sidebar Navigation">
+                                    <PathIcon Width="14" Height="14"
+                                              Foreground="#22D3EE"
+                                              Data="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+                                </Button>
+                            </Grid>
+
+                            <!-- Navigation Items List -->
+                            <ItemsControl Grid.Row="1" ItemsSource="{Binding NavigationItems}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="local:NavigationItemViewModel">
+                                        <Button Classes="nav-item"
+                                                Classes.active="{Binding IsSelected}"
+                                                Command="{Binding $parent[Window].((local:MainViewModel)DataContext).SelectNavCommand}"
+                                                CommandParameter="{Binding}">
+                                            <Grid ColumnDefinitions="28,*,Auto">
+                                                <!-- Active Indicator Bar + Icon -->
+                                                <Grid Grid.Column="0" Width="26" Height="26">
+                                                    <PathIcon Width="16" Height="16"
+                                                              Foreground="#22D3EE"
+                                                              IsVisible="{Binding IsSelected}"
+                                                              Data="{Binding IconGeometry}" />
+                                                    <PathIcon Width="16" Height="16"
+                                                              Foreground="#A1A1AA"
+                                                              IsVisible="{Binding !IsSelected}"
+                                                              Data="{Binding IconGeometry}" />
+                                                </Grid>
+
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding Title}"
+                                                           FontSize="13"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#F4F4F5"
+                                                           VerticalAlignment="Center"
+                                                           Margin="8,0,0,0"
+                                                           IsVisible="{Binding $parent[Window].((local:MainViewModel)DataContext).IsSidebarExpanded}" />
+
+                                                <Border Grid.Column="2"
+                                                        Background="#272730"
+                                                        BorderBrush="#3B3B48"
+                                                        BorderThickness="1"
+                                                        CornerRadius="6"
+                                                        Padding="6,2"
+                                                        VerticalAlignment="Center"
+                                                        IsVisible="{Binding $parent[Window].((local:MainViewModel)DataContext).IsSidebarExpanded}">
+                                                    <TextBlock Text="{Binding Badge}"
+                                                               FontSize="10"
+                                                               FontWeight="Bold"
+                                                               Foreground="#A78BFA" />
+                                                </Border>
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <!-- Sidebar Bottom Cluster Health Card -->
+                            <Border Grid.Row="2"
+                                    Background="#1D1D23"
+                                    BorderBrush="#2E2E38"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="12"
+                                    IsVisible="{Binding IsSidebarExpanded}">
+                                <StackPanel Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="MESH INTEGRITY"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   LetterSpacing="1"
+                                                   Foreground="#A1A1AA" />
+                                        <TextBlock Grid.Column="1"
+                                                   Text="99.98%"
+                                                   FontSize="11"
+                                                   FontWeight="Bold"
+                                                   Foreground="#22D3EE" />
+                                    </Grid>
+                                    <ProgressBar Value="{Binding NetworkUsagePercent}"
+                                                 Minimum="0" Maximum="100"
+                                                 Height="5"
+                                                 CornerRadius="3"
+                                                 Foreground="{StaticResource CyanVioletGradientBrush}"
+                                                 Background="#2A2A32" />
+                                    <TextBlock Text="12/12 Regions Healthy · 0 Alerts"
+                                               FontSize="11"
+                                               Foreground="#71717A" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </SplitView.Pane>
+
+                <!-- ============================================================ -->
+                <!-- MAIN CONTENT AREA                                            -->
+                <!-- ============================================================ -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid RowDefinitions="Auto,Auto,*" Margin="22,18,22,18">
+
+                        <!-- HEADER BANNER -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding CurrentViewTitle}"
+                                               FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="#F4F4F5" />
+                                    <Border Background="#1E8B5CF6"
+                                            BorderBrush="#558B5CF6"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            Padding="8,3"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="AVALONIA 12 SHOWCASE"
+                                                   FontSize="10"
+                                                   FontWeight="Bold"
+                                                   LetterSpacing="0.8"
+                                                   Foreground="#C4B5FD" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding CurrentViewSubtitle}"
+                                           FontSize="13"
+                                           Foreground="#A1A1AA" />
+                            </StackPanel>
+
+                            <!-- Quick Filter Status Summary Counters -->
+                            <Border Grid.Column="1"
+                                    Background="#1F1F25"
+                                    BorderBrush="#2F2F38"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="14,8"
+                                    VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="16">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Ellipse Width="8" Height="8" Fill="#06B6D4" VerticalAlignment="Center" />
+                                        <TextBlock Text="Active:" FontSize="12" Foreground="#A1A1AA" />
+                                        <TextBlock Text="{Binding ActiveCount}" FontSize="12" FontWeight="Bold" Foreground="#F4F4F5" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Ellipse Width="8" Height="8" Fill="#F59E0B" VerticalAlignment="Center" />
+                                        <TextBlock Text="Warning:" FontSize="12" Foreground="#A1A1AA" />
+                                        <TextBlock Text="{Binding WarningCount}" FontSize="12" FontWeight="Bold" Foreground="#FBBF24" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Ellipse Width="8" Height="8" Fill="#71717A" VerticalAlignment="Center" />
+                                        <TextBlock Text="Idle:" FontSize="12" Foreground="#A1A1AA" />
+                                        <TextBlock Text="{Binding IdleCount}" FontSize="12" FontWeight="Bold" Foreground="#D4D4D8" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ==================================================== -->
+                        <!-- 3 SUMMARY METRIC CARDS WITH ANIMATED RINGS & BARS    -->
+                        <!-- ==================================================== -->
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="16" Margin="0,0,0,18">
+
+                            <!-- CARD 1: CPU LOAD -->
+                            <Border Grid.Column="0" Classes="metric-card">
+                                <Grid RowDefinitions="Auto,*,Auto">
+                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                                        <Border Width="36" Height="36"
+                                                CornerRadius="9"
+                                                Background="#1A06B6D4"
+                                                BorderBrush="#4006B6D4"
+                                                BorderThickness="1">
+                                            <PathIcon Width="18" Height="18"
+                                                      Foreground="#22D3EE"
+                                                      Data="M9 3v2H7a2 2 0 0 0-2 2v2H3v2h2v2H3v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h2v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2V9h-2V7a2 2 0 0 0-2-2h-2V3h-2v2h-2V3H9zm0 6h6v6H9V9z" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="CPU COMPUTE LOAD"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       LetterSpacing="0.8"
+                                                       Foreground="#A1A1AA" />
+                                            <TextBlock Text="{Binding CpuFrequencyText}"
+                                                       FontSize="11.5"
+                                                       Foreground="#71717A" />
+                                        </StackPanel>
+                                        <Border Grid.Column="2"
+                                                Background="{Binding CpuBadgeBackground}"
+                                                CornerRadius="6"
+                                                Padding="8,4"
+                                                VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding CpuBadgeText}"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="{Binding CpuBadgeBrush}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Value + Animated Progress Ring -->
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,12">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding CpuLoadFormatted}"
+                                                       FontSize="32"
+                                                       FontWeight="Bold"
+                                                       Foreground="#F4F4F5" />
+                                            <TextBlock Text="Kernel scheduler utilization"
+                                                       FontSize="11.5"
+                                                       Foreground="#A1A1AA"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Animated Circular Progress Ring -->
+                                        <Grid Grid.Column="1" Width="62" Height="62">
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="0" SweepAngle="360"
+                                                 Stroke="#2D2D36"
+                                                 StrokeThickness="6" />
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="-90"
+                                                 SweepAngle="{Binding CpuArcAngle}"
+                                                 Stroke="#06B6D4"
+                                                 StrokeThickness="6"
+                                                 StrokeLineCap="Round">
+                                                <Arc.Transitions>
+                                                    <Transitions>
+                                                        <DoubleTransition Property="SweepAngle" Duration="0:0:0.4" Easing="CubicEaseOut" />
+                                                    </Transitions>
+                                                </Arc.Transitions>
+                                            </Arc>
+                                            <PathIcon Width="16" Height="16"
+                                                      Foreground="#22D3EE"
+                                                      Data="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" />
+                                        </Grid>
+                                    </Grid>
+
+                                    <!-- Animated Linear Progress Bar -->
+                                    <StackPanel Grid.Row="2" Spacing="6">
+                                        <ProgressBar Value="{Binding CpuLoad}"
+                                                     Minimum="0" Maximum="100"
+                                                     Height="6"
+                                                     CornerRadius="3"
+                                                     Foreground="#06B6D4"
+                                                     Background="#2C2C35" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Target Governor Cap" FontSize="11" Foreground="#71717A" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding CpuTargetLoad, StringFormat='{}{0:0}%'}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#22D3EE" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- CARD 2: MEMORY ALLOCATION -->
+                            <Border Grid.Column="1" Classes="metric-card">
+                                <Grid RowDefinitions="Auto,*,Auto">
+                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                                        <Border Width="36" Height="36"
+                                                CornerRadius="9"
+                                                Background="#1F8B5CF6"
+                                                BorderBrush="#488B5CF6"
+                                                BorderThickness="1">
+                                            <PathIcon Width="18" Height="18"
+                                                      Foreground="#A78BFA"
+                                                      Data="M2 7h20v10H2V7zm2 2v6h16V9H4zm2 2h2v2H6v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="MEMORY ALLOCATION"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       LetterSpacing="0.8"
+                                                       Foreground="#A1A1AA" />
+                                            <TextBlock Text="{Binding MemoryDetailText}"
+                                                       FontSize="11.5"
+                                                       Foreground="#71717A" />
+                                        </StackPanel>
+                                        <Border Grid.Column="2"
+                                                Background="#228B5CF6"
+                                                CornerRadius="6"
+                                                Padding="8,4"
+                                                VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding MemoryBadgeText}"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="#C4B5FD" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,12">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding MemoryAllocationFormatted}"
+                                                       FontSize="30"
+                                                       FontWeight="Bold"
+                                                       Foreground="#F4F4F5" />
+                                            <TextBlock Text="DDR5 ECC Pool · NUMA Balanced"
+                                                       FontSize="11.5"
+                                                       Foreground="#A1A1AA"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Animated Circular Progress Ring -->
+                                        <Grid Grid.Column="1" Width="62" Height="62">
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="0" SweepAngle="360"
+                                                 Stroke="#2D2D36"
+                                                 StrokeThickness="6" />
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="-90"
+                                                 SweepAngle="{Binding MemoryArcAngle}"
+                                                 Stroke="#8B5CF6"
+                                                 StrokeThickness="6"
+                                                 StrokeLineCap="Round">
+                                                <Arc.Transitions>
+                                                    <Transitions>
+                                                        <DoubleTransition Property="SweepAngle" Duration="0:0:0.4" Easing="CubicEaseOut" />
+                                                    </Transitions>
+                                                </Arc.Transitions>
+                                            </Arc>
+                                            <TextBlock Text="{Binding MemoryPercentFormatted}"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       Foreground="#C4B5FD"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="2" Spacing="6">
+                                        <ProgressBar Value="{Binding MemoryUsagePercent}"
+                                                     Minimum="0" Maximum="100"
+                                                     Height="6"
+                                                     CornerRadius="3"
+                                                     Foreground="#8B5CF6"
+                                                     Background="#2C2C35" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Committed Arena Quota" FontSize="11" Foreground="#71717A" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding MemoryPercentFormatted}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#A78BFA" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- CARD 3: NETWORK BANDWIDTH -->
+                            <Border Grid.Column="2" Classes="metric-card">
+                                <Grid RowDefinitions="Auto,*,Auto">
+                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                                        <Border Width="36" Height="36"
+                                                CornerRadius="9"
+                                                Background="#1A22D3EE"
+                                                BorderBrush="#4522D3EE"
+                                                BorderThickness="1">
+                                            <PathIcon Width="18" Height="18"
+                                                      Foreground="#22D3EE"
+                                                      Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="NETWORK BANDWIDTH"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       LetterSpacing="0.8"
+                                                       Foreground="#A1A1AA" />
+                                            <TextBlock Text="{Binding NetworkDetailText}"
+                                                       FontSize="11.5"
+                                                       Foreground="#71717A" />
+                                        </StackPanel>
+                                        <Border Grid.Column="2"
+                                                Background="#1F06B6D4"
+                                                CornerRadius="6"
+                                                Padding="8,4"
+                                                VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding NetworkBadgeText}"
+                                                       FontSize="10"
+                                                       FontWeight="Bold"
+                                                       Foreground="#22D3EE" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,12">
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding NetworkThroughputFormatted}"
+                                                       FontSize="32"
+                                                       FontWeight="Bold"
+                                                       Foreground="#F4F4F5" />
+                                            <TextBlock Text="10GbE Fiber Fabric · 0.00% Loss"
+                                                       FontSize="11.5"
+                                                       Foreground="#A1A1AA"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Animated Circular Progress Ring -->
+                                        <Grid Grid.Column="1" Width="62" Height="62">
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="0" SweepAngle="360"
+                                                 Stroke="#2D2D36"
+                                                 StrokeThickness="6" />
+                                            <Arc Width="62" Height="62"
+                                                 StartAngle="-90"
+                                                 SweepAngle="{Binding NetworkArcAngle}"
+                                                 Stroke="{StaticResource CyanVioletGradientBrush}"
+                                                 StrokeThickness="6"
+                                                 StrokeLineCap="Round">
+                                                <Arc.Transitions>
+                                                    <Transitions>
+                                                        <DoubleTransition Property="SweepAngle" Duration="0:0:0.4" Easing="CubicEaseOut" />
+                                                    </Transitions>
+                                                </Arc.Transitions>
+                                            </Arc>
+                                            <TextBlock Text="{Binding NetworkPercentFormatted}"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       Foreground="#22D3EE"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Grid>
+
+                                    <StackPanel Grid.Row="2" Spacing="6">
+                                        <ProgressBar Value="{Binding NetworkUsagePercent}"
+                                                     Minimum="0" Maximum="100"
+                                                     Height="6"
+                                                     CornerRadius="3"
+                                                     Foreground="{StaticResource CyanVioletGradientBrush}"
+                                                     Background="#2C2C35" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="Fabric Link Saturation" FontSize="11" Foreground="#71717A" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding NetworkPercentFormatted}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#22D3EE" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- ==================================================== -->
+                        <!-- LOWER WORKSPACE: CHART + PROCESS TABLE + PLAYGROUND  -->
+                        <!-- ==================================================== -->
+                        <Grid Grid.Row="2" ColumnDefinitions="1.85*,1.05*" ColumnSpacing="16">
+
+                            <!-- LEFT COLUMN: ACTIVITY TIMELINE CHART + DATA TABLE -->
+                            <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="16">
+
+                                <!-- LIVE TELEMETRY TIMELINE CHART -->
+                                <Border Grid.Row="0" Classes="hub-panel" Padding="18,14">
+                                    <Grid RowDefinitions="Auto,Auto">
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <TextBlock Text="REAL-TIME CLUSTER TELEMETRY TIMELINE"
+                                                           FontSize="11"
+                                                           FontWeight="Bold"
+                                                           LetterSpacing="0.8"
+                                                           Foreground="#A1A1AA" />
+                                                <TextBlock Text="Combined compute &amp; ingress load vectors across 60-second sliding window"
+                                                           FontSize="12"
+                                                           Foreground="#71717A"
+                                                           Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Border Width="10" Height="10" CornerRadius="3" Background="#06B6D4" />
+                                                    <TextBlock Text="Compute / I/O" FontSize="11" Foreground="#A1A1AA" />
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Border Width="10" Height="10" CornerRadius="3" Background="#8B5CF6" />
+                                                    <TextBlock Text="Memory Pressure" FontSize="11" Foreground="#A1A1AA" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Animated Bar Chart -->
+                                        <Border Grid.Row="1"
+                                                Background="#16161A"
+                                                BorderBrush="#26262E"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="14,12,14,8">
+                                            <ItemsControl ItemsSource="{Binding TelemetryHistory}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Rows="1" Columns="12" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="local:TelemetryPointViewModel">
+                                                        <StackPanel Spacing="5" HorizontalAlignment="Center">
+                                                            <TextBlock Text="{Binding Label}"
+                                                                       FontSize="10"
+                                                                       Foreground="#71717A"
+                                                                       HorizontalAlignment="Center" />
+                                                            <Grid Height="96" VerticalAlignment="Bottom">
+                                                                <StackPanel Orientation="Horizontal"
+                                                                            Spacing="4"
+                                                                            VerticalAlignment="Bottom"
+                                                                            HorizontalAlignment="Center">
+                                                                    <!-- Primary Bar -->
+                                                                    <Border Width="12"
+                                                                            Height="{Binding NormalizedHeight}"
+                                                                            CornerRadius="4,4,2,2"
+                                                                            Background="{Binding BarBrush}"
+                                                                            VerticalAlignment="Bottom">
+                                                                        <Border.Transitions>
+                                                                            <Transitions>
+                                                                                <DoubleTransition Property="Height" Duration="0:0:0.45" Easing="CubicEaseOut" />
+                                                                            </Transitions>
+                                                                        </Border.Transitions>
+                                                                    </Border>
+                                                                    <!-- Secondary Violet Bar -->
+                                                                    <Border Width="8"
+                                                                            Height="{Binding SecondaryHeight}"
+                                                                            CornerRadius="3,3,2,2"
+                                                                            Background="#7C3AED"
+                                                                            Opacity="0.72"
+                                                                            VerticalAlignment="Bottom">
+                                                                        <Border.Transitions>
+                                                                            <Transitions>
+                                                                                <DoubleTransition Property="Height" Duration="0:0:0.45" Easing="CubicEaseOut" />
+                                                                            </Transitions>
+                                                                        </Border.Transitions>
+                                                                    </Border>
+                                                                </StackPanel>
+                                                            </Grid>
+                                                            <TextBlock Text="{Binding TimeSlot}"
+                                                                       FontSize="10"
+                                                                       FontFamily="Consolas, Monospace"
+                                                                       Foreground="#71717A"
+                                                                       HorizontalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+
+                                <!-- ACTIVE SERVICES & WORKER DAEMONS DATA TABLE -->
+                                <Border Grid.Row="1" Classes="hub-panel" Padding="18,16">
+                                    <Grid RowDefinitions="Auto,Auto,*">
+                                        <!-- Table Title + Status Pill Filters -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                                            <StackPanel>
+                                                <TextBlock Text="DISTRIBUTED SERVICE DAEMONS &amp; TELEMETRY NODES"
+                                                           FontSize="11"
+                                                           FontWeight="Bold"
+                                                           LetterSpacing="0.8"
+                                                           Foreground="#A1A1AA" />
+                                                <TextBlock Text="{Binding FilterSummaryText}"
+                                                           FontSize="12"
+                                                           Foreground="#71717A"
+                                                           Margin="0,2,0,0" />
+                                            </StackPanel>
+
+                                            <!-- Quick Status Filter Buttons -->
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                                <Button Classes="action-btn"
+                                                        Padding="10,5"
+                                                        Command="{Binding SetStatusFilterCommand}"
+                                                        CommandParameter="All"
+                                                        Content="All" />
+                                                <Button Classes="action-btn"
+                                                        Padding="10,5"
+                                                        Command="{Binding SetStatusFilterCommand}"
+                                                        CommandParameter="Active"
+                                                        Content="Active" />
+                                                <Button Classes="action-btn"
+                                                        Padding="10,5"
+                                                        Command="{Binding SetStatusFilterCommand}"
+                                                        CommandParameter="Warning"
+                                                        Content="Warning" />
+                                                <Button Classes="action-btn"
+                                                        Padding="10,5"
+                                                        Command="{Binding SetStatusFilterCommand}"
+                                                        CommandParameter="Idle"
+                                                        Content="Idle" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Column Headers -->
+                                        <Border Grid.Row="1"
+                                                Background="#16161B"
+                                                CornerRadius="7"
+                                                Padding="12,8"
+                                                Margin="0,0,0,8">
+                                            <Grid ColumnDefinitions="65,1.6*,1.1*,110,130,75,115">
+                                                <TextBlock Grid.Column="0" Text="PID" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="1" Text="SERVICE / GROUP" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="2" Text="CLUSTER NODE" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="3" Text="STATUS" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="4" Text="CPU / MEM LOAD" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="5" Text="LATENCY" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" />
+                                                <TextBlock Grid.Column="6" Text="ACTION" FontSize="10.5" FontWeight="Bold" Foreground="#71717A" HorizontalAlignment="Right" />
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- Alternating Rows ItemsControl -->
+                                        <ItemsControl Grid.Row="2" ItemsSource="{Binding FilteredProcesses}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Spacing="5" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="local:SystemProcessItem">
+                                                    <Border Classes="process-row"
+                                                            Background="{Binding RowBackground}"
+                                                            Padding="12,9">
+                                                        <Grid ColumnDefinitions="65,1.6*,1.1*,110,130,75,115" VerticalAlignment="Center">
+                                                            <!-- PID -->
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="{Binding Pid}"
+                                                                       FontFamily="Consolas, Monospace"
+                                                                       FontSize="12"
+                                                                       Foreground="#A1A1AA"
+                                                                       VerticalAlignment="Center" />
+
+                                                            <!-- Service Name & Group -->
+                                                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}"
+                                                                           FontSize="12.5"
+                                                                           FontWeight="SemiBold"
+                                                                           Foreground="#F4F4F5" />
+                                                                <TextBlock Text="{Binding ServiceGroup}"
+                                                                           FontSize="11"
+                                                                           Foreground="#71717A" />
+                                                            </StackPanel>
+
+                                                            <!-- Cluster Node & Endpoint -->
+                                                            <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding ClusterNode}"
+                                                                           FontSize="12"
+                                                                           Foreground="#D4D4D8" />
+                                                                <TextBlock Text="{Binding Endpoint}"
+                                                                           FontSize="10.5"
+                                                                           FontFamily="Consolas, Monospace"
+                                                                           Foreground="#71717A" />
+                                                            </StackPanel>
+
+                                                            <!-- Status Pill (Active, Warning, Idle) -->
+                                                            <Border Grid.Column="3"
+                                                                    Background="{Binding StatusBackground}"
+                                                                    BorderBrush="{Binding StatusBorderBrush}"
+                                                                    BorderThickness="1"
+                                                                    CornerRadius="12"
+                                                                    Padding="10,4"
+                                                                    HorizontalAlignment="Left"
+                                                                    VerticalAlignment="Center">
+                                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                    <Ellipse Width="6" Height="6"
+                                                                             Fill="{Binding StatusDotBrush}"
+                                                                             VerticalAlignment="Center" />
+                                                                    <TextBlock Text="{Binding Status}"
+                                                                               FontSize="11"
+                                                                               FontWeight="Bold"
+                                                                               Foreground="{Binding StatusForeground}" />
+                                                                </StackPanel>
+                                                            </Border>
+
+                                                            <!-- CPU & Memory Mini Progress & Values -->
+                                                            <StackPanel Grid.Column="4" Spacing="4" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                                <Grid ColumnDefinitions="*,Auto">
+                                                                    <TextBlock Text="{Binding CpuFormatted}"
+                                                                               FontSize="11.5"
+                                                                               FontWeight="SemiBold"
+                                                                               Foreground="#22D3EE" />
+                                                                    <TextBlock Grid.Column="1"
+                                                                               Text="{Binding MemoryFormatted}"
+                                                                               FontSize="11"
+                                                                               Foreground="#A1A1AA" />
+                                                                </Grid>
+                                                                <ProgressBar Value="{Binding CpuPercent}"
+                                                                             Minimum="0" Maximum="100"
+                                                                             Height="4"
+                                                                             CornerRadius="2"
+                                                                             Foreground="#06B6D4"
+                                                                             Background="#2A2A34" />
+                                                            </StackPanel>
+
+                                                            <!-- Latency -->
+                                                            <TextBlock Grid.Column="5"
+                                                                       Text="{Binding LatencyText}"
+                                                                       FontFamily="Consolas, Monospace"
+                                                                       FontSize="12"
+                                                                       Foreground="#D4D4D8"
+                                                                       VerticalAlignment="Center" />
+
+                                                            <!-- Row Action Button -->
+                                                            <Button Grid.Column="6"
+                                                                    Classes="action-btn"
+                                                                    Padding="10,5"
+                                                                    FontSize="11"
+                                                                    HorizontalAlignment="Right"
+                                                                    Command="{Binding $parent[Window].((local:MainViewModel)DataContext).CycleProcessStatusCommand}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Content="{Binding ActionButtonLabel}" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <!-- ================================================ -->
+                            <!-- RIGHT COLUMN: INTERACTIVE PLAYGROUND PANEL       -->
+                            <!-- ================================================ -->
+                            <Border Grid.Column="1" Classes="hub-panel" Padding="20,18">
+                                <StackPanel Spacing="16">
+
+                                    <!-- Playground Header -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <Border Width="34" Height="34"
+                                                CornerRadius="9"
+                                                Background="{StaticResource CyanVioletGradientBrush}">
+                                            <PathIcon Width="16" Height="16"
+                                                      Foreground="#FFFFFF"
+                                                      Data="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="INTERACTIVE CONTROL PLAYGROUND"
+                                                       FontSize="11"
+                                                       FontWeight="Bold"
+                                                       LetterSpacing="0.8"
+                                                       Foreground="#22D3EE" />
+                                            <TextBlock Text="Reactive MVVM bindings &amp; live telemetry tuners"
+                                                       FontSize="11.5"
+                                                       Foreground="#A1A1AA" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2"
+                                                Classes="action-btn"
+                                                Padding="9,5"
+                                                FontSize="11"
+                                                Command="{Binding ResetPlaygroundCommand}"
+                                                Content="Reset" />
+                                    </Grid>
+
+                                    <Border Height="1" Background="#2C2C35" />
+
+                                    <!-- 1. Dynamic Search Box -->
+                                    <StackPanel Spacing="6">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <TextBlock Text="LIVE DAEMON SEARCH &amp; FILTER"
+                                                       FontSize="10.5"
+                                                       FontWeight="Bold"
+                                                       LetterSpacing="0.7"
+                                                       Foreground="#A1A1AA" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding VisibleProcessCount, StringFormat='{}{0} matches'}"
+                                                       FontSize="11"
+                                                       Foreground="#22D3EE" />
+                                        </Grid>
+                                        <TextBox Text="{Binding SearchQuery, Mode=TwoWay}"
+                                                 PlaceholderText="Search by service name, node, group, PID or status..."
+                                                 Background="#151519"
+                                                 BorderBrush="#33333E"
+                                                 CornerRadius="8"
+                                                 Padding="10,8"
+                                                 FontSize="12.5" />
+                                    </StackPanel>
+
+                                    <Border Height="1" Background="#2C2C35" />
+
+                                    <!-- 2. Interactive Sliders (Real-Time Metric Tuners) -->
+                                    <StackPanel Spacing="12">
+                                        <TextBlock Text="RESOURCE GOVERNOR SLIDERS"
+                                                   FontSize="10.5"
+                                                   FontWeight="Bold"
+                                                   LetterSpacing="0.7"
+                                                   Foreground="#A1A1AA" />
+
+                                        <!-- Slider 1: CPU Target Load -->
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,10">
+                                            <StackPanel Spacing="4">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <TextBlock Text="CPU Governor Target Load"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#E4E4E7" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding CpuTargetLoad, StringFormat='{}{0:0.0}%'}"
+                                                               FontSize="12"
+                                                               FontWeight="Bold"
+                                                               Foreground="#22D3EE" />
+                                                </Grid>
+                                                <Slider Minimum="10" Maximum="98"
+                                                        Value="{Binding CpuTargetLoad}"
+                                                        Foreground="#06B6D4" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Slider 2: Memory Pool Allocation -->
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,10">
+                                            <StackPanel Spacing="4">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <TextBlock Text="Memory Arena Allocation Cap"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#E4E4E7" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding MemoryPoolCapGb, StringFormat='{}{0:0.0} GB'}"
+                                                               FontSize="12"
+                                                               FontWeight="Bold"
+                                                               Foreground="#A78BFA" />
+                                                </Grid>
+                                                <Slider Minimum="8" Maximum="62"
+                                                        Value="{Binding MemoryPoolCapGb}"
+                                                        Foreground="#8B5CF6" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Slider 3: Network Bandwidth Shaper -->
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,10">
+                                            <StackPanel Spacing="4">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <TextBlock Text="Ingress QoS Bandwidth Ceiling"
+                                                               FontSize="12"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#E4E4E7" />
+                                                    <TextBlock Grid.Column="1"
+                                                               Text="{Binding NetworkBandwidthMbps, StringFormat='{}{0:0} Mbps'}"
+                                                               FontSize="12"
+                                                               FontWeight="Bold"
+                                                               Foreground="#22D3EE" />
+                                                </Grid>
+                                                <Slider Minimum="100" Maximum="1000"
+                                                        Value="{Binding NetworkBandwidthMbps}"
+                                                        Foreground="#06B6D4" />
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <Border Height="1" Background="#2C2C35" />
+
+                                    <!-- 3. Orchestration ToggleSwitches -->
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="ORCHESTRATION &amp; POLICY TOGGLES"
+                                                   FontSize="10.5"
+                                                   FontWeight="Bold"
+                                                   LetterSpacing="0.7"
+                                                   Foreground="#A1A1AA" />
+
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,8">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="Anomaly-Only Spotlight"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#F4F4F5" />
+                                                    <TextBlock Text="Filter list to Warning &amp; high-CPU workers"
+                                                               FontSize="11"
+                                                               Foreground="#71717A" />
+                                                </StackPanel>
+                                                <ToggleSwitch Grid.Column="1"
+                                                              IsChecked="{Binding ShowAnomaliesOnly}"
+                                                              OnContent="" OffContent=""
+                                                              VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,8">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="Elastic Cluster Auto-Scaling"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#F4F4F5" />
+                                                    <TextBlock Text="Dynamically shed load across standby nodes"
+                                                               FontSize="11"
+                                                               Foreground="#71717A" />
+                                                </StackPanel>
+                                                <ToggleSwitch Grid.Column="1"
+                                                              IsChecked="{Binding AutoScaleClusters}"
+                                                              OnContent="" OffContent=""
+                                                              VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,8">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="Zero-Trust mTLS 1.3 Mesh"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#F4F4F5" />
+                                                    <TextBlock Text="Enforce mutual TLS across service endpoints"
+                                                               FontSize="11"
+                                                               Foreground="#71717A" />
+                                                </StackPanel>
+                                                <ToggleSwitch Grid.Column="1"
+                                                              IsChecked="{Binding ZeroTrustTelemetry}"
+                                                              OnContent="" OffContent=""
+                                                              VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Background="#17171C"
+                                                BorderBrush="#292932"
+                                                BorderThickness="1"
+                                                CornerRadius="9"
+                                                Padding="12,8">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="Live Telemetry Pulse Timer"
+                                                               FontSize="12.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#F4F4F5" />
+                                                    <TextBlock Text="Animate real-time metric jitter every 1.6s"
+                                                               FontSize="11"
+                                                               Foreground="#71717A" />
+                                                </StackPanel>
+                                                <ToggleSwitch Grid.Column="1"
+                                                              IsChecked="{Binding LiveStreamEnabled}"
+                                                              OnContent="" OffContent=""
+                                                              VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Quick Action Buttons -->
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                                        <Button Grid.Column="0"
+                                                Classes="action-btn"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Center"
+                                                Command="{Binding SimulateSpikeCommand}"
+                                                Content="Simulate Load Spike" />
+                                        <Button Grid.Column="1"
+                                                Classes="accent-btn"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Center"
+                                                Command="{Binding OptimizeClusterCommand}"
+                                                Content="Optimize &amp; Heal All" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </ScrollViewer>
+            </SplitView>
+
+            <!-- ================================================================ -->
+            <!-- 3. BOTTOM OPERATIONS TELEMETRY STATUS BAR                        -->
+            <!-- ================================================================ -->
+            <Border Grid.Row="2"
+                    Background="#131317"
+                    BorderBrush="#27272F"
+                    BorderThickness="0,1,0,0"
+                    Padding="16,0">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Width="8" Height="8" CornerRadius="4" Background="#22D3EE" />
+                        <TextBlock Text="EVENT LOG:"
+                                   FontSize="10.5"
+                                   FontWeight="Bold"
+                                   LetterSpacing="0.8"
+                                   Foreground="#71717A"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding LastOperationBanner}"
+                               FontSize="11.5"
+                               Foreground="#D4D4D8"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0" />
+
+                    <TextBlock Grid.Column="2"
+                               Text="Avalonia UI 12.1 · Fluent Dark Slate · MVVM Reactive Engine"
+                               FontSize="11"
+                               Foreground="#71717A"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,196 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="avaloniatestapp.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <!-- Deep Dark Slate & Vibrant Cyan/Violet Palette -->
+        <SolidColorBrush x:Key="HubBgDeepBrush" Color="#121215" />
+        <SolidColorBrush x:Key="HubSlatePrimaryBrush" Color="#18181B" />
+        <SolidColorBrush x:Key="HubSlateCardBrush" Color="#202025" />
+        <SolidColorBrush x:Key="HubSlateElevatedBrush" Color="#27272A" />
+        <SolidColorBrush x:Key="HubBorderSubtleBrush" Color="#323238" />
+        <SolidColorBrush x:Key="HubCyanAccentBrush" Color="#06B6D4" />
+        <SolidColorBrush x:Key="HubCyanBrightBrush" Color="#22D3EE" />
+        <SolidColorBrush x:Key="HubVioletAccentBrush" Color="#8B5CF6" />
+        <SolidColorBrush x:Key="HubVioletBrightBrush" Color="#A78BFA" />
+        <SolidColorBrush x:Key="HubTextPrimaryBrush" Color="#F4F4F5" />
+        <SolidColorBrush x:Key="HubTextMutedBrush" Color="#A1A1AA" />
+        <SolidColorBrush x:Key="HubTextDimBrush" Color="#71717A" />
+
+        <LinearGradientBrush x:Key="CyanVioletGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Offset="0" Color="#06B6D4" />
+            <GradientStop Offset="1" Color="#8B5CF6" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="CardHeaderGlowBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Offset="0" Color="#1E06B6D4" />
+            <GradientStop Offset="0.5" Color="#148B5CF6" />
+            <GradientStop Offset="1" Color="#0018181B" />
+        </LinearGradientBrush>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Metric & Dashboard Card Style with Scale + Border Transitions -->
+        <Style Selector="Border.metric-card">
+            <Setter Property="Background" Value="#212126" />
+            <Setter Property="BorderBrush" Value="#32323A" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="BoxShadow" Value="0 8 24 0 #45000000" />
+            <Setter Property="RenderTransform" Value="scale(1, 1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.22" />
+                    <BrushTransition Property="Background" Duration="0:0:0.22" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.metric-card:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.018, 1.018)" />
+            <Setter Property="BorderBrush" Value="#6606B6D4" />
+            <Setter Property="Background" Value="#25252C" />
+        </Style>
+
+        <!-- Panel Card Style -->
+        <Style Selector="Border.hub-panel">
+            <Setter Property="Background" Value="#1E1E23" />
+            <Setter Property="BorderBrush" Value="#2E2E36" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BoxShadow" Value="0 10 28 0 #40000000" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.hub-panel:pointerover">
+            <Setter Property="BorderBrush" Value="#3F3F4A" />
+        </Style>
+
+        <!-- Sidebar Navigation Button Style -->
+        <Style Selector="Button.nav-item">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="RenderTransform" Value="scale(1, 1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.18" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.nav-item:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#27272F" />
+            <Setter Property="BorderBrush" Value="#4506B6D4" />
+        </Style>
+
+        <Style Selector="Button.nav-item:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.015, 1.015)" />
+        </Style>
+
+        <Style Selector="Button.nav-item.active">
+            <Setter Property="Background" Value="#1E06B6D4" />
+            <Setter Property="BorderBrush" Value="#6006B6D4" />
+        </Style>
+
+        <!-- Action / Toolbar Button Style -->
+        <Style Selector="Button.action-btn">
+            <Setter Property="Background" Value="#27272E" />
+            <Setter Property="Foreground" Value="#E4E4E7" />
+            <Setter Property="BorderBrush" Value="#3A3A44" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="RenderTransform" Value="scale(1, 1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.16" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.action-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#32323D" />
+            <Setter Property="BorderBrush" Value="#06B6D4" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.action-btn:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.03, 1.03)" />
+        </Style>
+
+        <!-- Primary Accent Button Style -->
+        <Style Selector="Button.accent-btn">
+            <Setter Property="Background" Value="#0891B2" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#22D3EE" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="13,7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="RenderTransform" Value="scale(1, 1)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.16" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.accent-btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#06B6D4" />
+            <Setter Property="BorderBrush" Value="#67E8F9" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.accent-btn:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.03, 1.03)" />
+        </Style>
+
+        <!-- Process Row Hover Effect -->
+        <Style Selector="Border.process-row">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.process-row:pointerover">
+            <Setter Property="BorderBrush" Value="#4806B6D4" />
+        </Style>
+
+        <!-- Smooth ProgressBar Value Transitions -->
+        <Style Selector="ProgressBar">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Value" Duration="0:0:0.35" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+    </Application.Styles>
+</Application>
